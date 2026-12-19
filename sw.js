@@ -1,7 +1,7 @@
 // తెలుగు తునకలు · service worker — lets the apps work offline once visited / installed.
 // Strategy: pages, data and the kit are network-first (always fresh when online, cached copy offline);
 // three.js vendor files and Google Fonts are cache-first (they never change).
-const VERSION = "tt-2026-11-17";
+const VERSION = "tt-2026-12-19";
 const CORE = [
   "./", "index.html", "apps.json", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
   "lib/v1/tt.css", "lib/v1/shell.js", "lib/v1/safe.js", "lib/v1/sfx.js", "lib/v1/telugu.js", "lib/v1/words.js",
@@ -20,7 +20,7 @@ self.addEventListener("install", e => {
     await cache.addAll(CORE);
     try {   // also pre-cache every live app page listed in the gallery
       const { apps } = await (await fetch("apps.json", { cache: "no-cache" })).json();
-      await Promise.allSettled(apps.filter(a => a.live).map(a => cache.add(`${a.slug}.html`)));
+      await Promise.allSettled(apps.filter(a => a.live && !a.noprecache).map(a => cache.add(`${a.slug}.html`)));   // noprecache: big pages are cached on first visit instead
     } catch { /* offline install: pages get cached on first visit instead */ }
     await self.skipWaiting();
   })());

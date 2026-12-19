@@ -3,6 +3,19 @@
   "note": "Single source of truth for the Telugu app gallery. 'next': an upgraded build is in next/ for testing. 'upgraded': the live file is on the shared lib/v1 kit. 'badge': label on the gallery card. Previous versions live in legacy/.",
   "apps": [
     {
+      "slug": "nenevarini",
+      "te": "నేను ఎవరిని?",
+      "en": "Nenu Evarini",
+      "category": "games",
+      "accent": "gold",
+      "live": true,
+      "next": false,
+      "upgraded": false,
+      "blurb_te": "297 మంది తెలుగు రచయితల రంగు పెన్సిల్ కార్డులు. మూడు క్లూలు చదివి రచయిత ఎవరో కనుక్కోండి — మొదటి క్లూతోనే చెబితే 3 మార్కులు!",
+      "badge": "కొత్తది",
+      "noprecache": true
+    },
+    {
       "slug": "carushikaru",
       "te": "కారుషికారు",
       "en": "Carushikaru",
